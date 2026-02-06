@@ -81,4 +81,35 @@ export default class DOM {
         this.elements.visibility.textContent = `VISIBILITY: ${current.visibility} km`;
         this.elements.dew.textContent = `DEW: ${current.dew}°`
     }
+
+    updateForecastWeather(data) {
+        const forecastDays = document.querySelectorAll("#forecast-container > div");
+        const days = data.days.slice(1, 7);
+
+        forecastDays.forEach((dayElement, index) => {
+            const dayData = days[index];
+            if (!dayData) return;
+
+            const dateElement = dayElement.querySelector(".forecast-date");
+            const highElement = dayElement.querySelector(".forecast-temp-high");
+            const lowElement = dayElement.querySelector(".forecast-temp-low");
+            const iconElement = dayElement.querySelector(".forecast-icon");
+            const condElement = dayElement.querySelector(".forecast-conditions");
+
+            dateElement.textContent = this.formatDate(dayData.datetime)
+
+            highElement.textContent = `High: ${dayData.tempmax}`;
+            lowElement.textContent = `Low: ${dayData.tempmin}`;
+
+            iconElement.innerHTML = `
+                <img 
+                    src = "./assets/icons/${dayData.icon}.svg"
+                    alt = "${dayData.conditions}"
+                    class = "weather-icon"
+                >
+            `;
+
+            condElement.textContent = dayData.conditions;
+        });
+    }
 }
