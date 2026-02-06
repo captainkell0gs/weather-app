@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+    <header class="hero">
+        <div id="search">
+            <input type="text" id="cityInput" placeholder="Search your City">
+        </div>
+    </header>
+    <main>
+        <div id="weather-app-container">
+            <div id="status-container">
+                <div id="loading">Loading...</div>
+                <div id="error-message"></div>
+            </div>
+            <h2 id="location"></h2>
+            <section id="weather-display">
+                <div id="current-weather-container">
+                    <div id="current-main">
+                        <div id="current-date"></div>
+                        <div id="current-weather-icon"></div>
+                        <div id="current-temp"></div>
+                        <div id="current-cond"></div>
+                        <div id="high-temp"></div>
+                        <div id="low-temp"></div>
+                    </div>
+                    <div id="feels-like-container" class="stat-card">
+                        <h3>FEELS LIKE</h3>
+                        <div class="stat-block">
+                            <div id="feels-like"></div>
+                            <div id="description"></div>
+                        </div>
+                    </div>
+                    <div id="wind-container" class="stat-card">
+                        <h3>WIND</h3>
+                        <div class="stat-block">
+                            <div id="wind-speed"></div>
+                            <div id="wind-dir"></div>
+                            <div id="wind-gust"></div>
+                        </div>
+                    </div>
+                    <div id="pressure-container" class="stat-card">
+                        <h3>PRESSURE</h3>
+                        <div class="stat-block">
+                            <div id="pressure"></div>
+                            <div id="pressure-label" class="muted"></div>
+                        </div>
+                    </div>
+                    <div id="humidity"></div>
+                    <div id="visibility"></div>
+                    <div id="uvindex"></div>
+                    <div id="dew"></div>
+                </div>
+            </section>
+            <section id="forecast-display">
+                <div id="forecast-container">
+                    <div class="forecast-day">
+                        <div class="forecast-date"></div>
+                        <div class="forecast-temp-high"></div>
+                        <div class="forecast-temp-low"></div>
+                        <div class="forecast-icon"></div>
+                        <div class="forecast-conditions"></div>
+                    </div>
+                    <div class="forecast-day">
+                        <div class="forecast-date"></div>
+                        <div class="forecast-temp-high"></div>
+                        <div class="forecast-temp-low"></div>
+                        <div class="forecast-icon"></div>
+                        <div class="forecast-conditions"></div>
+                    </div>
+                    <div class="forecast-day">
+                        <div class="forecast-date"></div>
+                        <div class="forecast-temp-high"></div>
+                        <div class="forecast-temp-low"></div>
+                        <div class="forecast-icon"></div>
+                        <div class="forecast-conditions"></div>
+                    </div>
+                    <div class="forecast-day">
+                        <div class="forecast-date"></div>
+                        <div class="forecast-temp-high"></div>
+                        <div class="forecast-temp-low"></div>
+                        <div class="forecast-icon"></div>
+                        <div class="forecast-conditions"></div>
+                    </div>
+                    <div class="forecast-day">
+                        <div class="forecast-date"></div>
+                        <div class="forecast-temp-high"></div>
+                        <div class="forecast-temp-low"></div>
+                        <div class="forecast-icon"></div>
+                        <div class="forecast-conditions"></div>
+                    </div>
+                    <div class="forecast-day">
+                        <div class="forecast-date"></div>
+                        <div class="forecast-temp-high"></div>
+                        <div class="forecast-temp-low"></div>
+                        <div class="forecast-icon"></div>
+                        <div class="forecast-conditions"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
