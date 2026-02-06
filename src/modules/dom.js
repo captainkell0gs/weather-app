@@ -1,2 +1,84 @@
+import { data } from "./api.js";
 
+export default class DOM {
+    constructor() {
+        this.elements = {
+            searchInput : document.getElementById("cityInput"),
+            loading: document.getElementById("loading"),
+            errorMessage: document.getElementById("error-message"),
 
+            location: document.getElementById("location"),
+            weatherDisplay: document.getElementById("weather-display"),
+                currentDate: document.getElementById("current-date"),
+                currentWeatherIcon: document.getElementById("current-weather-icon"),
+                currentTemp: document.getElementById("current-temp"),
+                currentCondition: document.getElementById("current-conditions"),
+                currentHighTemp: document.getElementById("high-temp"),
+                currentLowTemp: document.getElementById("low-temp"),
+                feelsLike: document.getElementById("feels-like"),
+                description: document.getElementById("description"),
+                windSpeed: document.getElementById("wind-speed"),
+                windDirection: document.getElementById("wind-dir"),
+                windGust: document.getElementById("wind-gust"),
+                pressure: document.getElementById("pressure"),
+                pressureLabel: document.getElementById("pressure-label"),
+                humidity: document.getElementById("humidity"),
+                visibility: document.getElementById("visibility"),
+                uvIndex: document.getElementById("uvindex"),
+                dew: document.getElementById("dew"),
+
+            forecastDisplay: document.getElementById("forecast-display"),
+                forecastDate: document.getElementById("forecast-date"),
+                forecastTempHigh: document.getElementById("forecast-temp-high"),
+                forecastTempLow: document.getElementById("forecast-temp-low"),
+                forecastIcon: document.getElementById("forecast-icon"),
+                forecastConditions: document.getElementById("forecast-conditions"),
+        }
+    }
+
+    formatDate(dateStr) {
+        return new Date(dateStr).toLocaleDateString("en-US", {
+            weekday: "short",
+            month: "short",
+            day: "numeric"
+        })
+    }
+
+    pressureLabel(value) {
+        if (value > 1020) return "High pressure – stable weather";
+        if (value < 1005) return "Low pressure – possible rain";
+        return "Normal pressure";
+    }
+
+    updateCurrentWeather(data) {
+        const current = data.currentConditions;
+        const today = data.days[0];
+        const  directions = ["N","NE","E","SE","S","SW","W","NW"];
+        const index = Math.round((current.winddir % 360) / 45) % 8;
+
+        this.elements.location.textContent = `${data.resolvedAddress}`;
+        this.elements.currentDate.textContent = this.formatDate(today.datetime);
+        this.elements.currentWeatherIcon.innerHTML = `
+            <img
+                src = "./assets/icons/${current.icon}.svg"
+                alt = "${current.conditions}"
+                class = "weather-icon"
+            >
+        `;
+        this.elements.currentTemperature.textContent = `${current.temp}°C`;
+        this.elements.currentCondition.textContent = current.conditions;
+        this.elements.currentHighTemp.textContent = `High: ${today.tempmax}°`;
+        this.elements.currentLowTemp.textContent = `Low: ${today.tempmin}°`;
+        this.elements.feelsLike.textContent = `${current.feelslike}°C`;
+        this.elements.description.textContent = data.description;
+        this.elements.windDirection.textContent = `Direction: ${directions[index]}`;
+        this.elements.windGust.textContent = `Gust: ${current.windgust} `;
+        this.elements.windSpeed.textContent = `${current.windspeed} km/h`;
+        this.elements.pressure.textContent = `${current.pressure} hPa`;
+        this.elements.pressureLabel.textContent = this.pressureLabel(current.pressure);
+        this.elements.humidity.textContent = `HUMIDITY: ${current.humidity}%`;
+        this.elements.uvIndex.textContent = `UV INDEX: ${current.uvindex}`;
+        this.elements.visibility.textContent = `VISIBILITY: ${current.visibility} km`;
+        this.elements.dew.textContent = `DEW: ${current.dew}°`
+    }
+}
