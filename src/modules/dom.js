@@ -132,4 +132,19 @@ export default class DOM {
         }, 3000);
     }
 
+
+    bindKeyboardEvent() {
+        this.elements.searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                const city = this.elements.searchInput.value.trim();
+                if (!city) return;
+                this.handleSearch(city);
+            }
+        })
+    }
+
+    init() {
+        this.bindKeyboardEvent();
+        this.elements.searchInput.focus();
+    }
 }
