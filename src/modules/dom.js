@@ -1,4 +1,4 @@
-import { data } from "./api.js";
+import { getWeather } from "./api.js";
 
 export default class DOM {
     constructor() {
@@ -112,4 +112,24 @@ export default class DOM {
             condElement.textContent = dayData.conditions;
         });
     }
+
+    async handleSearch(city) {
+        try {
+            const data = await getWeather(city);
+            this.updateCurrentWeather(data);
+            this.updateForecastWeather(data);
+        } catch (error) {
+            this.showError("City not found or Network error")
+        }
+    }
+
+    showError(msg) {
+        this.elements.errorMessage.textContent = msg;
+        this.elements.errorMessage.style.display = "block";
+
+        setTimeout(() => {
+            this.elements.errorMessage.style.display = "none";
+        }, 3000);
+    }
+
 }
