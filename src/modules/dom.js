@@ -1,4 +1,5 @@
 import { getWeather } from "./api.js";
+import { ICONS } from "./icons.js";    
 
 export default class DOM {
     constructor() {
@@ -12,7 +13,7 @@ export default class DOM {
                 currentDate: document.getElementById("current-date"),
                 currentWeatherIcon: document.getElementById("current-weather-icon"),
                 currentTemp: document.getElementById("current-temp"),
-                currentCondition: document.getElementById("current-conditions"),
+                currentCondition: document.getElementById("current-cond"),
                 currentHighTemp: document.getElementById("high-temp"),
                 currentLowTemp: document.getElementById("low-temp"),
                 feelsLike: document.getElementById("feels-like"),
@@ -60,12 +61,12 @@ export default class DOM {
         this.elements.currentDate.textContent = this.formatDate(today.datetime);
         this.elements.currentWeatherIcon.innerHTML = `
             <img
-                src = "./assets/icons/${current.icon}.svg"
+                src = "${ICONS[current.icon]}"
                 alt = "${current.conditions}"
                 class = "weather-icon"
             >
         `;
-        this.elements.currentTemperature.textContent = `${current.temp}°C`;
+        this.elements.currentTemp.textContent = `${current.temp}°C`;
         this.elements.currentCondition.textContent = current.conditions;
         this.elements.currentHighTemp.textContent = `High: ${today.tempmax}°`;
         this.elements.currentLowTemp.textContent = `Low: ${today.tempmin}°`;
@@ -103,7 +104,7 @@ export default class DOM {
 
             iconElement.innerHTML = `
                 <img 
-                    src = "./assets/icons/${dayData.icon}.svg"
+                    src = "${ICONS[dayData.icon]}"
                     alt = "${dayData.conditions}"
                     class = "weather-icon"
                 >
@@ -114,12 +115,18 @@ export default class DOM {
     }
 
     async handleSearch(city) {
+        this.elements.loading.style.display = "block";
         try {
             const data = await getWeather(city);
             this.updateCurrentWeather(data);
             this.updateForecastWeather(data);
+            this.elements.weatherDisplay.style.display = "block";
+            this.elements.forecastDisplay.style.display = "block";
+            console.log(data);
         } catch (error) {
             this.showError("City not found or Network error")
+        } finally {
+            this.elements.loading.style.display = "none";
         }
     }
 
