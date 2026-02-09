@@ -29,11 +29,6 @@ export default class DOM {
                 dew: document.getElementById("dew"),
 
             forecastDisplay: document.getElementById("forecast-display"),
-                forecastDate: document.getElementById("forecast-date"),
-                forecastTempHigh: document.getElementById("forecast-temp-high"),
-                forecastTempLow: document.getElementById("forecast-temp-low"),
-                forecastIcon: document.getElementById("forecast-icon"),
-                forecastConditions: document.getElementById("forecast-conditions"),
         }
     }
 
@@ -122,7 +117,6 @@ export default class DOM {
             this.updateForecastWeather(data);
             this.elements.weatherDisplay.style.display = "block";
             this.elements.forecastDisplay.style.display = "block";
-            console.log(data);
         } catch (error) {
             this.showError("City not found or Network error")
         } finally {
